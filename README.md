@@ -11,7 +11,7 @@ An interactive real-time **Three.js** scene: a mirrored orb reflects five water 
 ## Features
 - **HDR environment lighting:** an equirectangular `.hdr` sky (via `RGBELoader`) provides the skybox, image-based lighting, and reflections
 - **Real-time reflections:** a `CubeCamera` + `WebGLCubeRenderTarget` re-renders the scene every frame so the central mirror orb reflects the moving water orbs
-- **Spring-damper physics (hand-written):** each orb is pulled toward a target with a spring force and slowed by damping, giving it inertia and a "jelly" feel; holding the mouse switches to a stronger, more damped attraction toward the center. The integration is frame-rate independent, so motion feels the same on 60 Hz and 144 Hz displays
+- **Spring-damper physics (hand-written):** each orb is pulled toward a target with a spring force and slowed by damping, giving it inertia and a "jelly" feel; holding the mouse switches to a stronger, more damped attraction toward the center
 - **Custom vertex shader:** `onBeforeCompile` injects GLSL into Three.js's standard material to make the water orbs ripple over time
 - **Post-processing chain:** `EffectComposer` combines `UnrealBloomPass` (glow) with an `RGBShiftShader` pass whose strength grows as the orbs are absorbed
 - **Animated normal map:** scrolling water normals that "boil" faster during absorption
@@ -22,12 +22,19 @@ An interactive real-time **Three.js** scene: a mirrored orb reflects five water 
 - **Hosting:** GitHub Pages via GitHub Actions
 
 ## Controls
-| Action | Input |
-|---|---|
-| Pull the water orbs into the center | Hold left click |
-| Release them | Let go of left click |
-| Rotate the camera | Drag with the mouse |
-| Zoom | Mouse wheel |
+| Action | Desktop | Mobile |
+|---|---|---|
+| Pull the water orbs into the center | Hold left click | Press and hold |
+| Release them | Let go of left click | Lift your finger |
+| Rotate the camera | Drag with the mouse | Drag with one finger |
+| Zoom | Mouse wheel | Pinch |
+
+## Improvements After Submission
+The original course submission was desktop-only and ran locally. Since then I've added:
+- **Mobile support:** replaced mouse events with pointer events so press-and-hold works on touch screens (iOS only sends mouse events after a tap ends), handled `pointercancel`, and disabled the iOS long-press menu and browser touch gestures on the canvas
+- **Frame-rate independent physics:** the spring-damper integration now scales by per-frame delta time (with exponential damping), so motion feels the same on 60 Hz and 144 Hz displays
+- **Responsive canvas:** the camera, renderer, and post-processing chain resize with the window
+- **Live deployment:** Vite production build published to GitHub Pages through a GitHub Actions workflow
 
 ## Running Locally
 Requires [Node.js](https://nodejs.org/) (see the [Three.js installation guide](https://threejs.org/manual/#en/installation)).
