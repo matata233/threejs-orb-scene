@@ -11,7 +11,7 @@ An interactive real-time **Three.js** scene: a mirrored orb reflects five water 
 ## Features
 - **HDR environment lighting:** an equirectangular `.hdr` sky (via `RGBELoader`) provides the skybox, image-based lighting, and reflections
 - **Real-time reflections:** a `CubeCamera` + `WebGLCubeRenderTarget` re-renders the scene every frame so the central mirror orb reflects the moving water orbs
-- **Spring-damper physics (hand-written):** each orb is pulled toward a target with a spring force and slowed by damping, giving it inertia and a "jelly" feel; holding the mouse switches to a stronger, more damped attraction toward the center
+- **Spring-damper physics:** each orb is pulled toward a target with a spring force and slowed by damping, giving it inertia and a "jelly" feel; holding the mouse switches to a stronger, more damped attraction toward the center
 - **Custom vertex shader:** `onBeforeCompile` injects GLSL into Three.js's standard material to make the water orbs ripple over time
 - **Post-processing chain:** `EffectComposer` combines `UnrealBloomPass` (glow) with an `RGBShiftShader` pass whose strength grows as the orbs are absorbed
 - **Animated normal map:** scrolling water normals that "boil" faster during absorption
