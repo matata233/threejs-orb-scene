@@ -4,7 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Three.js Orb Scene</title>
-    <style>body { margin: 0; overflow: hidden; }</style>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            touch-action: none;           /* no browser scroll/zoom gestures on the canvas */
+            user-select: none;
+            -webkit-user-select: none;    /* iOS: no text selection on long press */
+            -webkit-touch-callout: none;  /* iOS: no "Save Image" menu on long press */
+        }
+    </style>
 </head>
 <body>
 <script type="module" src="/main.js"></script>

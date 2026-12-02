@@ -122,12 +122,17 @@ drones.forEach(d => {
 let isAttracting = false;
 const mouse = new THREE.Vector2();
 
-// Add event listeners
-window.addEventListener('mousedown', () => isAttracting = true);
-window.addEventListener('mouseup', () => isAttracting = false);
+// Pointer events cover mouse, touch, and pen with one API.
+// (iOS only fires mouse events after a tap ends, so press-and-hold never worked with mousedown.)
+// Only the primary pointer (first finger / left mouse) controls the pull, so a second finger
+// used for pinch-zoom doesn't toggle it.
+window.addEventListener('pointerdown', (e) => { if (e.isPrimary) isAttracting = true; });
+window.addEventListener('pointerup', (e) => { if (e.isPrimary) isAttracting = false; });
+// Fires when the OS takes over the touch (e.g. a notification or gesture) so the orbs don't get stuck
+window.addEventListener('pointercancel', (e) => { if (e.isPrimary) isAttracting = false; });
 
-// Track mouse for potential "poke" physics later
-window.addEventListener('mousemove', (e) => {
+// Track pointer for potential "poke" physics later
+window.addEventListener('pointermove', (e) => {
     mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
     mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
 });
