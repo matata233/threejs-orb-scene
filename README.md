@@ -1,0 +1,55 @@
+# Three.js Orb Scene
+
+An interactive real-time **Three.js** scene: a mirrored orb reflects five water orbs orbiting it under a sunset sky. Hold the mouse to pull the orbs into the center, where custom shaders, spring physics, and post-processing make the scene pulse and distort as they're absorbed.
+
+🌐 **[Live demo](https://matata233.github.io/threejs-orb-scene/)**
+
+*Individual creative extension for UBC CPSC 314 (Computer Graphics, an introduction to computer graphics, with a focus on the fundamentals of modeling, rendering, and basic animation), 2025.*
+
+*Selected for the course's Feature Extension Highlights showcase.*
+
+## Features
+- **HDR environment lighting:** an equirectangular `.hdr` sky (via `RGBELoader`) provides the skybox, image-based lighting, and reflections
+- **Real-time reflections:** a `CubeCamera` + `WebGLCubeRenderTarget` re-renders the scene every frame so the central mirror orb reflects the moving water orbs
+- **Spring-damper physics (hand-written):** each orb is pulled toward a target with a spring force and slowed by damping, giving it inertia and a "jelly" feel; holding the mouse switches to a stronger, more damped attraction toward the center. The integration is frame-rate independent, so motion feels the same on 60 Hz and 144 Hz displays
+- **Custom vertex shader:** `onBeforeCompile` injects GLSL into Three.js's standard material to make the water orbs ripple over time
+- **Post-processing chain:** `EffectComposer` combines `UnrealBloomPass` (glow) with an `RGBShiftShader` pass whose strength grows as the orbs are absorbed
+- **Animated normal map:** scrolling water normals that "boil" faster during absorption
+
+## Tech Stack
+- **Rendering:** Three.js r183 (WebGL, GLSL)
+- **Build / dev server:** Vite
+- **Hosting:** GitHub Pages via GitHub Actions
+
+## Controls
+| Action | Input |
+|---|---|
+| Pull the water orbs into the center | Hold left click |
+| Release them | Let go of left click |
+| Rotate the camera | Drag with the mouse |
+| Zoom | Mouse wheel |
+
+## Running Locally
+Requires [Node.js](https://nodejs.org/) (see the [Three.js installation guide](https://threejs.org/manual/#en/installation)).
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the local URL Vite prints (e.g. `http://localhost:5173/`).
+
+To build the static site: `npm run build` (output in `dist/`).
+
+## Credits & References
+**Textures** (from the official Three.js examples):
+- [`venice_sunset_1k.hdr`](https://github.com/mrdoob/three.js/blob/dev/examples/textures/equirectangular/venice_sunset_1k.hdr)
+- [`waternormals.jpg`](https://github.com/mrdoob/three.js/blob/dev/examples/textures/waternormals.jpg)
+
+**Documentation & tutorials:**
+- [CubeCamera](https://threejs.org/docs/#CubeCamera)
+- [EffectComposer](https://threejs.org/docs/#EffectComposer)
+- [ShaderPass](https://threejs.org/docs/#ShaderPass)
+- [Crafting realistic material reflections with RGBELoader](https://medium.com/@althafkhanbecse/crafting-realistic-material-reflections-with-rgbeloader-and-flakestexture-in-three-js-a20d8f5ec5a0)
+
+**Generative AI:** Gemini 3 was used as a coding assistant.
